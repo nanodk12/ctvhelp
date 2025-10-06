@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hjælp til Computer, Telefon & VR Headset</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="width:100%;text-align:center;margin-top:1rem;">
+        <a href="admin.html" style="opacity:0;pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);padding:0.7rem 2rem;">Admin</a>
+    </div>
+    <header>
+        <h1>Få Hjælp til Computer, Telefon og VR Headset</h1>
+        <p>Velkommen! Her kan du få hjælp til dine digitale enheder.</p>
+    </header>
+    <main>
+        <section class="help-section" id="computer">
+            <h2>Computerhjælp</h2>
+            <p></p>
+            <form class="contact-form">
+                <input type="text" name="navn" placeholder="Dit navn" required>
+                <input type="email" name="email" placeholder="Din e-mail" required>
+                <textarea name="besked" placeholder="Beskriv dit problem" required></textarea>
+                <button type="submit">Send</button>
+                <input type="hidden" name="redirect" value="modtager.html">
+            </form>
+        </section>
+        <section class="help-section" id="telefon">
+            <h2>Telefonhjælp</h2>
+            <p></p>
+            <form class="contact-form">
+                <input type="text" name="navn" placeholder="Dit navn" required>
+                <input type="email" name="email" placeholder="Din e-mail" required>
+                <textarea name="besked" placeholder="Beskriv dit problem" required></textarea>
+                <button type="submit">Send</button>
+                <input type="hidden" name="redirect" value="modtager.html">
+            </form>
+        </section>
+        <section class="help-section" id="vr">
+            <h2>VR Headset Hjælp</h2>
+            <p></p>
+            <form class="contact-form">
+                <input type="text" name="navn" placeholder="Dit navn" required>
+                <input type="email" name="email" placeholder="Din e-mail" required>
+                <textarea name="besked" placeholder="Beskriv dit problem" required></textarea>
+                <button type="submit">Send</button>
+                <input type="hidden" name="redirect" value="modtager.html">
+            </form>
+        </section>
+    </main>
+    <!-- Footer fjernet efter ønske -->
+    <section class="help-section" id="help-list">
+        <h2>Hjælpeliste (din plads i køen)</h2>
+        <div id="queue-list">
+            <p>Ingen i køen endnu.</p>
+        </div>
+    </section>
+    <script src="script.js"></script>
+    <script>
+    // Dynamisk hjælpeliste/venteliste
+    function visKoen() {
+        const queueList = document.getElementById('queue-list');
+        const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+        if (reviews.length === 0) {
+            queueList.innerHTML = '<p>Ingen i køen endnu.</p>';
+        } else {
+            let html = '<ol>';
+            reviews.forEach((review, idx) => {
+                html += `<li><strong>${review.navn}</strong> (${review.type})`;
+                if (review.besked) html += `: <em>${review.besked}</em>`;
+                html += ` <span style='color:#888'>(Plads ${idx+1})</span></li>`;
+            });
+            html += '</ol>';
+            queueList.innerHTML = html;
+        }
+    }
+    visKoen();
+    setInterval(visKoen, 2000);
+    </script>
+</body>
+</html>
